@@ -1,0 +1,17 @@
+[component]
+name = "SigmaOS-mx-tools"
+tier = 2
+stability = "scaffold"
+language = "rust"
+license = "GPL-3.0-or-later"
+description = "SigmaOS live-USB, snapshot, GRUB boot-repair & repo/service utility suite"
+upstream = []
+
+[contract]
+provides = ["mx-tools","mx-boot-repair" "mx-snapshot","mx-live-usb-maker"]
+depends_on = ["SigmaOS-live-build","SigmaOS-debian-installer"]
+
+[maturity]
+status = "Scaffold"
+test_evidence = "Compiles and passes AAA unit tests"
+next_milestone = "Hardware and runtime integration"
