@@ -73,9 +73,11 @@ Architecture: ${ARCH}
 Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
-Depends: DEPENDS
-Description: SigmaOS live-USB, snapshot and boot-repair utilities
- MX-style system tools
+Depends: libc6
+Description: live-USB, snapshot and boot-repair utilities
+ sigmaos-mx-tools provides live-medium and recovery utilities:
+ live-USB creation, filesystem snapshots, and boot repair helpers
+ for installed systems.
 CTL
 
 mkdir -p "$OUT"
