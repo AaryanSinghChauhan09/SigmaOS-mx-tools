@@ -30,3 +30,7 @@ default = []
 opt-level = 3
 lto = true
 codegen-units = 1
+
+[[bin]]
+name = "sigmaos-mx-tools"
+path = "src/main.rs"
