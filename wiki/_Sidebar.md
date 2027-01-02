@@ -1,6 +1,6 @@
 ## SigmaOS-mx-tools
 
-- [Home](Home.md) — SigmaOS-mx-tools Wiki
+- [Home](Home.md)
 - [MX-TOOLS_Wiki](MX-TOOLS_Wiki.md) — SigmaOS-mx-tools Component Wiki
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-mx-tools — Regression Matrix
 - [SIGMAOS-MX-TOOLS_Wiki](SIGMAOS-MX-TOOLS_Wiki.md) — SigmaOS-SigmaOS-mx-tools Component Wiki
