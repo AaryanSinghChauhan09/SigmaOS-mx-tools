@@ -1,0 +1,36 @@
+#!/bin/sh
+# DEP-8 smoke test for sigmaos-mx-tools.
+# Verifies binary is installed, --help exit 0, and dry-run subcommands
+# do not crash on fake arguments (no real block devices required).
+set -eu
+
+BINARY=sigmaos-mx-tools
+
+if ! command -v "$BINARY" >/dev/null 2>&1; then
+    echo "FAIL: $BINARY not found in PATH" >&2
+    exit 1
+fi
+
+# --help must print to stdout and exit 0.
+out=$("$BINARY" --help 2>/dev/null)
+echo "$out" | grep -q "sigmaos-mx-tools" || {
+    echo "FAIL: --help output missing binary name" >&2; exit 1; }
+
+# --version must exit 0 if implemented.
+"$BINARY" --version >/dev/null 2>&1 || true
+
+# Dry-run boot-repair with a fake device must exit 0.
+TMPOUT=$(mktemp)
+"$BINARY" --dry-run boot-repair --device /dev/nonexistent --out "$TMPOUT" >/dev/null 2>&1 || {
+    echo "FAIL: --dry-run boot-repair exited non-zero" >&2
+    rm -f "$TMPOUT"
+    exit 1
+}
+rm -f "$TMPOUT"
+
+# --json --dry-run boot-repair must produce JSON output.
+out=$("$BINARY" --json --dry-run boot-repair --device /dev/nonexistent 2>/dev/null)
+echo "$out" | grep -q "^{" || {
+    echo "FAIL: --json --dry-run boot-repair did not emit JSON object" >&2; exit 1; }
+
+echo "OK: all sigmaos-mx-tools smoke tests passed"

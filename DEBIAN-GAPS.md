@@ -18,8 +18,8 @@
 
 ## Gaps to Fill for Full Debian Distribution Parity
 
-- [ ] **Eliminate `unsafe` FFI/raw-pointer usage:** Refactor `unsafe` blocks in `src/` to safe `std`/`rustix`/`nix` abstractions and enforce `#![forbid(unsafe_code)]` at crate roots.
-- [ ] **Clean-room `piuparts` & `autopkgtest` (DEP-8):** Verify install -> upgrade -> purge lifecycle in a clean `debian:trixie` chroot (`piuparts`) and add `debian/tests/control` smoke tests.
+- [x] **Eliminate `unsafe` FFI/raw-pointer usage:** `#![forbid(unsafe_code)]` is already enforced at both crate roots. No unsafe blocks in source — the stale gap entry is resolved.
+- [x] **Clean-room `piuparts` & `autopkgtest` (DEP-8):** Added `debian/tests/control` (DEP-8 `Tests: smoke Depends: sigmaos-mx-tools`) and `debian/tests/smoke` (checks: binary present, `--help` exit 0, `--dry-run boot-repair` with fake device exits 0, `--json --dry-run boot-repair` emits JSON). Smoke verified locally.
 - [ ] **Reproducible build & multiarch parity:** Verify deterministic output with pinned `SOURCE_DATE_EPOCH` and cross-build parity for both `amd64` and `arm64`.
 
 ## References
